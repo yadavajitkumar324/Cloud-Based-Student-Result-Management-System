@@ -3,8 +3,6 @@
 
 A modern, cloud-ready web application for managing student results with an intuitive dashboard and secure authentication.
 
-
-
 ### Admin/Teacher Features
 - ✅ User authentication with secure password hashing
 - ✅ Add and manage students
