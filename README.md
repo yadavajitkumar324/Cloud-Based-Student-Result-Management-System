@@ -1,8 +1,9 @@
+![alt text](image.png)
 # Student Result Management System
 
 A modern, cloud-ready web application for managing student results with an intuitive dashboard and secure authentication.
 
-## Features
+
 
 ### Admin/Teacher Features
 - ✅ User authentication with secure password hashing
@@ -319,7 +320,7 @@ TESTING=False
 - grade
 - created_at, updated_at
 
-## Grade Calculation
+## Grade Calculation ********
 
 ```
 total_marks = SUM(all subject marks)
@@ -333,7 +334,7 @@ D: 60-69  (Pass)
 F: <60    (Fail)
 ```
 
-## Security Features
+## Security Features ***********
 
 - ✅ Password hashing with Werkzeug
 - ✅ Session-based authentication
@@ -485,3 +486,9 @@ For issues or questions:
 ---
 
 **Built with ❤️ for modern education technology**
+GitHub-git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/yadavajitkumar324/Cloud-Based-Student-Result-Management-System.git
+git push -u origin main
