@@ -1,0 +1,108 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Student Dashboard - Student Result Management System{% endblock %}
+{% block page_title %}My Dashboard{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Welcome Card -->
+    <div class="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-xl shadow-lg text-white p-8">
+        <h2 class="text-3xl font-bold mb-2">Welcome, {{ student.name }}!</h2>
+        <p class="text-purple-100">Roll Number: <span class="font-semibold">{{ student.roll_number }}</span> | Class: <span class="font-semibold">{{ student.class_name }}</span></p>
+    </div>
+    
+    <!-- Result Summary Cards -->
+    {% if result %}
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Total Marks -->
+        <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden transition">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Total Marks</p>
+                        <p class="text-3xl font-bold gradient-text mt-2">{{ "%.0f"|format(result.total_marks) }}</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-lg">
+                        <i class="fas fa-calculator text-blue-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Percentage -->
+        <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden transition">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Percentage</p>
+                        <p class="text-3xl font-bold gradient-text mt-2">{{ "%.2f"|format(result.percentage) }}%</p>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded-lg">
+                        <i class="fas fa-chart-pie text-green-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Grade -->
+        <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden transition">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Grade</p>
+                        <p class="text-3xl font-bold gradient-text mt-2">{{ result.grade }}</p>
+                    </div>
+                    <div class="bg-purple-100 p-3 rounded-lg">
+                        <i class="fas fa-star text-purple-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Grade Description -->
+        <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden transition">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Grade Level</p>
+                        <div class="mt-2">
+                            {% if result.grade == 'A' %}
+                                <p class="text-lg font-bold text-green-600">Excellent</p>
+                            {% elif result.grade == 'B' %}
+                                <p class="text-lg font-bold text-blue-600">Good</p>
+                            {% elif result.grade == 'C' %}
+                                <p class="text-lg font-bold text-yellow-600">Satisfactory</p>
+                            {% elif result.grade == 'D' %}
+                                <p class="text-lg font-bold text-orange-600">Pass</p>
+                            {% else %}
+                                <p class="text-lg font-bold text-red-600">Fail</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="bg-indigo-100 p-3 rounded-lg">
+                        <i class="fas fa-trophy text-indigo-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-lg">
+        <p class="font-semibold">Results not yet available. Please check back later.</p>
+    </div>
+    {% endif %}
+    
+    <!-- Quick Actions -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Quick Actions</h2>
+        <div class="flex space-x-4">
+            <a href="{{ url_for('student.result') }}" class="btn-primary text-white font-semibold py-3 px-6 rounded-lg hover:shadow-lg transition">
+                <i class="fas fa-award mr-2"></i>View Detailed Results
+            </a>
+            <a href="{{ url_for('student.profile') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-6 rounded-lg transition">
+                <i class="fas fa-user-circle mr-2"></i>View Profile
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

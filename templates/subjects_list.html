@@ -1,0 +1,55 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Subjects - Admin{% endblock %}
+{% block page_title %}Subjects{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header with Add Button -->
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-800">All Subjects</h2>
+        <a href="{{ url_for('admin.add_subject') }}" class="btn-primary text-white font-semibold py-2 px-6 rounded-lg hover:shadow-lg transition">
+            <i class="fas fa-plus-circle mr-2"></i>Add New Subject
+        </a>
+    </div>
+    
+    <!-- Subjects Grid -->
+    {% if subjects %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for subject in subjects %}
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover transition">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800">{{ subject.subject_name }}</h3>
+                    <p class="text-sm text-gray-600">{{ subject.subject_code }}</p>
+                </div>
+                <div class="bg-purple-100 p-2 rounded-lg">
+                    <i class="fas fa-book text-purple-600 text-lg"></i>
+                </div>
+            </div>
+            
+            <div class="mb-4 pb-4 border-b border-gray-200">
+                <p class="text-sm text-gray-600">Maximum Marks</p>
+                <p class="text-2xl font-bold text-purple-600">{{ subject.max_marks }}</p>
+            </div>
+            
+            <div class="flex space-x-2">
+                <a href="{{ url_for('admin.edit_subject', subject_id=subject.id) }}" class="flex-1 bg-blue-100 hover:bg-blue-200 text-blue-700 font-semibold py-2 px-4 rounded-lg text-center transition">
+                    <i class="fas fa-edit mr-2"></i>Edit
+                </a>
+                <form method="POST" action="{{ url_for('admin.delete_subject', subject_id=subject.id) }}" style="flex: 1;" onsubmit="return confirm('Are you sure?');">
+                    <button type="submit" class="w-full bg-red-100 hover:bg-red-200 text-red-700 font-semibold py-2 px-4 rounded-lg transition">
+                        <i class="fas fa-trash mr-2"></i>Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-lg">
+        <p class="font-semibold">No subjects found. Add one to get started.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
