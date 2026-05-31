@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard - Student Result Management System{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
+    {% block styles %}{% endblock %}
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white shadow-lg">
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-lg">
+                        <i class="fas fa-book text-white-text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold gradient-text">EduResults</h1>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                {% if session.user_role == 'admin' %}
+                    <a href="{{ url_for('admin.dashboard') }}" 
+                       class="block px-4 py-3 rounded-lg transition {% if request.endpoint == 'admin.dashboard' %}sidebar-active{% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                        <i class="fas fa-chart-line mr-2"></i>Dashboard
+                    </a>
+                    <a href="{{ url_for('admin.students') }}" 
+                       class="block px-4 py-3 rounded-lg transition {% if request.endpoint == 'admin.students' %}sidebar-active{% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                        <i class="fas fa-users mr-2"></i>Students
+                    </a>
+                    <a href="{{ url_for('admin.add_student') }}" 
+                       class="block px-4 py-3 rounded-lg transition {% if request.endpoint == 'admin.add_student' %}sidebar-active{% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                        <i class="fas fa-user-plus mr-2"></i>Add Student
+                    </a>
+                    <a href="{{ url_for('admin.subjects') }}" 
+                       class="block px-4 py-3 rounded-lg transition {% if request.endpoint == 'admin.subjects' %}sidebar-active{% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                        <i class="fas fa-book-open mr-2"></i>Subjects
+                    </a>
+                    <a href="{{ url_for('admin.add_subject') }}" 
+                       class="block px-4 py-3 rounded-lg transition {% if request.endpoint == 'admin.add_subject' %}sidebar-active{% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                        <i class="fas fa-plus-circle mr-2"></i>Add Subject
+                    </a>
+                    <a href="{{ url_for('admin.upload_marks') }}" 
+                       class="block px-4 py-3 rounded-lg transition {% if request.endpoint == 'admin.upload_marks' %}sidebar-active{% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                        <i class="fas fa-upload mr-2"></i>Upload Marks
+                    </a>
+                    
+                    <hr class="my-4">
+                    
+                    <a href="{{ url_for('admin.generate_result') }}" class="block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition">
+                        <i class="fas fa-recycle mr-2"></i>Refresh Results
+                    </a>
+                {% elif session.user_role == 'student' %}
+                    <a href="{{ url_for('student.dashboard') }}" 
+                       class="block px-4 py-3 rounded-lg transition {% if request.endpoint == 'student.dashboard' %}sidebar-active{% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                        <i class="fas fa-chart-bar mr-2"></i>Dashboard
+                    </a>
+                    <a href="{{ url_for('student.result') }}" 
+                       class="block px-4 py-3 rounded-lg transition {% if request.endpoint == 'student.result' %}sidebar-active{% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                        <i class="fas fa-award mr-2"></i>My Results
+                    </a>
+                    <a href="{{ url_for('student.profile') }}" 
+                       class="block px-4 py-3 rounded-lg transition {% if request.endpoint == 'student.profile' %}sidebar-active{% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                        <i class="fas fa-user-circle mr-2"></i>Profile
+                    </a>
+                {% endif %}
+            </nav>
+            
+            <!-- User Info & Logout -->
+            <div class="absolute bottom-0 w-64 border-t border-gray-200 p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-sm text-gray-600">Logged in as</p>
+                        <p class="font-semibold text-gray-800">{{ session.user_name }}</p>
+                        <p class="text-xs text-gray-500">{{ session.user_role.title() }}</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('auth.logout') }}" class="w-full block bg-red-100 hover:bg-red-200 text-red-700 font-semibold py-2 px-4 rounded-lg text-center transition">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Bar -->
+            <div class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                <h1 class="text-2xl font-bold text-gray-800">{% block page_title %}Dashboard{% endblock %}</h1>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600">Welcome</p>
+                        <p class="font-semibold text-gray-800">{{ session.user_name }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="flex-1 overflow-auto">
+                <div class="p-6">
+                    <!-- Alert Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div data-alert class="mb-4 p-4 rounded-lg {% if category == 'success' %}bg-green-100 border-l-4 border-green-500 text-green-700{% elif category == 'danger' %}bg-red-100 border-l-4 border-red-500 text-red-700{% else %}bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700{% endif %}">
+                                    <p class="font-semibold">{{ message }}</p>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    
+                    {% block content %}{% endblock %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Flash message auto-hide
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('[data-alert]');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.transition = 'opacity 0.3s ease';
+                    alert.style.opacity = '0';
+                    setTimeout(() => alert.remove(), 300);
+                }, 5000);
+            });
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
