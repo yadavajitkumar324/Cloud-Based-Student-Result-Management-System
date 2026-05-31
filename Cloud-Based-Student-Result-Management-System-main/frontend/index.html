@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Result — Frontend</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h1 class="mb-3">Student Result System — Frontend</h1>
+    <p class="lead">This is a simple static frontend to point to your Flask backend (deployed on Render).</p>
+
+    <div class="mb-3">
+      <label for="backendUrl" class="form-label">Backend base URL</label>
+      <input id="backendUrl" class="form-control" value="https://your-render-backend.onrender.com" />
+      <div class="form-text">Replace with your Render service URL (include protocol).</div>
+    </div>
+
+    <div class="mb-3">
+      <a id="loginLink" class="btn btn-primary me-2" target="_blank" rel="noopener">Open Login</a>
+      <a id="studentsLink" class="btn btn-outline-secondary" target="_blank" rel="noopener">Students List</a>
+    </div>
+
+    <hr>
+    <p class="text-muted small">This page is intentionally minimal — it simply links to the backend routes served by the Flask app.<br>If you want a richer frontend, I can scaffold React/Vue and wire API calls.</p>
+  </div>
+
+  <script>
+    const input = document.getElementById('backendUrl');
+    function updateLinks(){
+      const base = input.value.replace(/\/$/, '');
+      document.getElementById('loginLink').href = base + '/login';
+      document.getElementById('studentsLink').href = base + '/students';
+    }
+    input.addEventListener('input', updateLinks);
+    updateLinks();
+  </script>
+</body>
+</html>
